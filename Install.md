@@ -2,7 +2,7 @@
 
 - Grab the latest package name and version from [here](https://github.com/augmented-human-lab/kiwrious-android-library/packages/872446)
 - Create `github.properties` file in your project root folder and add below values into `github.properties` file
-```java 
+```groovy
 gpr.usr=GITHUB_USER
 gpr.key=GITHUB_TOKEN
 ```
@@ -11,7 +11,7 @@ gpr.key=GITHUB_TOKEN
 - Replace `GITHUB_USER` and `GITHUB_TOKEN` with github username and developer token
 - Add/Merge below code sniplets to your gradle.build file and update values
 
-```java
+```groovy
 android {
    defaultConfig {
       minSdkVersion 26
@@ -19,18 +19,18 @@ android {
 }
 ```
 
-```java
+```groovy
 dependencies {
    implementation 'org.ahlab.kiwrious.android:kiwrious-sdk:0.0.18'
 }
 ```
 
-```java
+```groovy
 def githubProperties = new Properties()
 githubProperties.load(new FileInputStream(rootProject.file("github.properties")))
 ```
 
-```java
+```groovy
 repositories {
    maven {
        name = "GitHubPackages"
